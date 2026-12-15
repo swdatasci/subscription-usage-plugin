@@ -1,0 +1,23 @@
+{
+  "name": "subscription-usage",
+  "version": "0.2.0",
+  "description": "Read subscription usage for Codex, Claude, and Ollama Cloud.",
+  "author": {
+    "name": "Roderick Ford"
+  },
+  "interface": {
+    "displayName": "Subscription Usage",
+    "shortDescription": "Weekly AI subscription usage",
+    "longDescription": "Read weekly usage, remaining percentages, and reset times for Codex, Claude, and Ollama Cloud using local credentials. Also identifies Ollama monthly credit plans.",
+    "developerName": "Roderick Ford",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": "Show my weekly usage for Codex, Claude, and Ollama Cloud.",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  },
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "subscription-usage": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "${PLUGIN_ROOT}/scripts/server.py"
+      ],
+      "env_vars": [
+        "OLLAMA_API_KEY",
+        "CLAUDE_CODE_OAUTH_TOKEN",
+        "CODEX_HOME",
+        "CLAUDE_CONFIG_DIR",
+        "SUB_USAGE_CODEX_AUTH_FILE",
+        "SUB_USAGE_CLAUDE_AUTH_FILE",
+        "SUB_USAGE_OLLAMA_KEY_FILE"
+      ]
+    }
+  }
+}

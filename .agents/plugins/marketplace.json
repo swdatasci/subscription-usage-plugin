@@ -1,0 +1,20 @@
+{
+  "name": "rford-subscriptions",
+  "interface": {
+    "displayName": "Roderick\u2019s Subscription Tools"
+  },
+  "plugins": [
+    {
+      "name": "subscription-usage",
+      "source": {
+        "source": "local",
+        "path": "./plugins/subscription-usage"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
