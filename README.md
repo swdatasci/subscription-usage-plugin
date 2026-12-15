@@ -14,4 +14,6 @@ The marketplace and verifier stay in this repository. The distributable plugin
 is the self-contained `plugins/subscription-usage` directory. Export archives
 must exclude Python caches, credentials, and the marketplace wrapper.
 
-Current version: **0.2.2**, including weekly usage pace signals for reviewing subscription tiers. Start a new Codex session after installation.
+Current version: **0.3.0**, including weekly usage pace signals for reviewing subscription tiers. Start a new Codex session after installation.
+
+Use the same data source as Noctalia: [ai-usagebar integration](plugins/subscription-usage/docs/AI_USAGEBAR.md).

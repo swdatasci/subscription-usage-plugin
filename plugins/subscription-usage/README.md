@@ -2,6 +2,8 @@
 
 New users: follow the [onboarding and troubleshooting guide](docs/USER_GUIDE.md).
 
+For Noctalia users: [ai-usagebar backend setup](docs/AI_USAGEBAR.md).
+
 One local Codex plugin for Codex, Claude, and Ollama Cloud subscription quotas.
 Ask: **Show my weekly subscription usage.** The `get_subscription_usage` MCP tool
 accepts `all`, `codex`, `claude`, or `ollama` and returns percentages used and
@@ -32,7 +34,7 @@ python3 plugins/subscription-usage/scripts/usage.py
 python3 plugins/subscription-usage/scripts/usage.py --provider claude
 ```
 
-## Credentials
+## Credentials (direct backend)
 
 Credentials are read at request time and never copied into the package or
 returned by the tool. Environment variables must be present in the process
@@ -52,7 +54,7 @@ expired. This plugin does not refresh tokens or modify shared credential files.
 Keychain-only logins are not supported in this version. Do not paste keys into
 chat or commit them; use your existing environment or a file with mode 0600.
 
-## Meaning and limitations
+## Meaning and limitations (direct backend)
 
 - Percentages are quota utilization, not token counts or API spending.
 - Codex weekly windows are recognized by `limit_window_seconds == 604800`,
@@ -77,7 +79,8 @@ chat or commit them; use your existing environment or a file with mode 0600.
 
 Implemented independently against the installed credentials and verified live
 provider responses. No code from the user's Arch `ai-overview` plugin has been
-copied: its source location was not available during this build.
+copied: the initial version was implemented independently. Version 0.3 adds an optional
+[ai-usagebar CLI adapter](docs/AI_USAGEBAR.md), also without copying upstream code.
 
 - [Ollama balance API](https://docs.ollama.com/api/balance)
 - [Codex quota endpoint reference](https://github.com/gubasso/codex-session/blob/develop/docs/wham-usage-api-spec.md)

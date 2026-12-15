@@ -14,6 +14,10 @@ This is a local plugin. Credentials must exist in the environment running its
 MCP process. A WSL installation does not install the plugin on Arch, Windows,
 or a cloud-hosted Codex session.
 
+Already using Noctalia AI Usage? Follow the [ai-usagebar backend guide](AI_USAGEBAR.md)
+to reuse its CLI accounts and caches. The credential steps below describe the
+default direct backend.
+
 ## 1. Check prerequisites
 
 Use a Linux or WSL terminal with internet access and these commands available:

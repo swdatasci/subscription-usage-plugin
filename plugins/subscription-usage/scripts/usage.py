@@ -207,7 +207,7 @@ def fetch(provider):
     return result, ttl
 
 
-def get_usage(provider="all", include_advice=None):
+def get_usage(provider="all", include_advice=None, backend=None):
     if provider not in (*PROVIDERS, "all"):
         raise ValueError("provider must be all, codex, claude, or ollama")
     if include_advice is None:
@@ -217,8 +217,18 @@ def get_usage(provider="all", include_advice=None):
         include_advice = setting in ("on", "true", "1")
     if not isinstance(include_advice, bool):
         raise ValueError("include_advice must be a boolean or null")
+    backend = backend or os.environ.get("SUB_USAGE_BACKEND", "direct")
+    if backend not in ("direct", "ai-usagebar"):
+        raise ValueError("backend must be direct or ai-usagebar")
     selected = PROVIDERS if provider == "all" else (provider,)
     with _lock:
+        if backend == "ai-usagebar":
+            from usagebar import get_rows
+            rows = get_rows(selected, window, timestamp, number)
+            if include_advice:
+                for row in rows:
+                    row["advice"] = advise(row) if row["status"] == "ok" else {"signal": "insufficient_data", "message": "Fresh overall weekly quota is required for advice."}
+            return {"providers": rows, "cache_seconds": 60, "advice_enabled": include_advice, "backend": backend}
         pending = [p for p in selected if p not in _cache or time.monotonic() >= _cache[p][0]]
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             for p, (result, ttl) in zip(pending, pool.map(fetch, pending)):
@@ -237,5 +247,6 @@ if __name__ == "__main__":
     parser.add_argument("--provider", choices=("all", *PROVIDERS), default="all")
     parser.add_argument("--advice", action=argparse.BooleanOptionalAction, default=None,
                         help="Enable advice, or use --no-advice; defaults to SUB_USAGE_ADVICE (on).")
+    parser.add_argument("--backend", choices=("direct", "ai-usagebar"), default=None)
     args = parser.parse_args()
-    print(json.dumps(get_usage(args.provider, args.advice), indent=2))
+    print(json.dumps(get_usage(args.provider, args.advice, args.backend), indent=2))
