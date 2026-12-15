@@ -1,5 +1,7 @@
 # Subscription Usage
 
+New users: follow the [onboarding and troubleshooting guide](docs/USER_GUIDE.md).
+
 One local Codex plugin for Codex, Claude, and Ollama Cloud subscription quotas.
 Ask: **Show my weekly subscription usage.** The `get_subscription_usage` MCP tool
 accepts `all`, `codex`, `claude`, or `ollama` and returns percentages used and
@@ -19,8 +21,8 @@ codex plugin marketplace add /absolute/path/to/subscription-usage-plugin
 codex plugin add subscription-usage@rford-subscriptions
 ```
 
-Start a new Codex session for the installed tools and skill to load. The same
-source works on Arch Linux; install it there separately with that machine's
+Start a new Codex session for the installed tools and skill to load. Arch Linux uses the same entrypoint, but a fresh Arch installation has not
+yet been independently validated. Install it there separately with that machine's
 credentials. A local installation does not enable a cloud-hosted chat.
 
 For direct usage without uv or MCP dependencies:

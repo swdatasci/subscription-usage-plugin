@@ -1,12 +1,13 @@
 # AI subscription usage plugin for Codex
 
+**Start here:** [Onboarding and troubleshooting guide](plugins/subscription-usage/docs/USER_GUIDE.md).
+
 See [the plugin README](plugins/subscription-usage/README.md) for setup,
 credentials, supported quotas, and limitations.
 
 ```bash
 codex plugin marketplace add swdatasci/subscription-usage-plugin
 codex plugin add subscription-usage@rford-subscriptions
-uv run --script verify_live.py
 ```
 
 The marketplace and verifier stay in this repository. The distributable plugin
