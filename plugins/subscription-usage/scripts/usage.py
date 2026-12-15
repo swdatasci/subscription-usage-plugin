@@ -204,24 +204,38 @@ def fetch(provider):
     except (ValueError, TypeError, AttributeError):
         result["message"] = "Provider response or credentials have an unsupported format."
     # Only normalized, allowlisted usage data leaves this function.
-    result["advice"] = advise(result)
     return result, ttl
 
 
-def get_usage(provider="all"):
+def get_usage(provider="all", include_advice=None):
     if provider not in (*PROVIDERS, "all"):
         raise ValueError("provider must be all, codex, claude, or ollama")
+    if include_advice is None:
+        setting = os.environ.get("SUB_USAGE_ADVICE", "on").strip().lower()
+        if setting not in ("on", "off", "true", "false", "1", "0"):
+            raise ValueError("SUB_USAGE_ADVICE must be on/off, true/false, or 1/0")
+        include_advice = setting in ("on", "true", "1")
+    if not isinstance(include_advice, bool):
+        raise ValueError("include_advice must be a boolean or null")
     selected = PROVIDERS if provider == "all" else (provider,)
     with _lock:
         pending = [p for p in selected if p not in _cache or time.monotonic() >= _cache[p][0]]
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             for p, (result, ttl) in zip(pending, pool.map(fetch, pending)):
                 _cache[p] = (time.monotonic() + ttl, result)
-        return {"providers": [_cache[p][1] for p in selected], "cache_seconds": 60}
+        # Compose advice outside the cache so toggling never leaks prior advice
+        # or triggers another provider request.
+        rows = [dict(_cache[p][1]) for p in selected]
+        if include_advice:
+            for row in rows:
+                row["advice"] = advise(row)
+        return {"providers": rows, "cache_seconds": 60, "advice_enabled": include_advice}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=("all", *PROVIDERS), default="all")
+    parser.add_argument("--advice", action=argparse.BooleanOptionalAction, default=None,
+                        help="Enable advice, or use --no-advice; defaults to SUB_USAGE_ADVICE (on).")
     args = parser.parse_args()
-    print(json.dumps(get_usage(args.provider), indent=2))
+    print(json.dumps(get_usage(args.provider, args.advice), indent=2))

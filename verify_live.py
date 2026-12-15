@@ -49,6 +49,15 @@ async def main():
             assert again.structuredContent == response.structuredContent
             invalid = await client.call_tool(tool.name, {"provider": "invalid"})
             assert invalid.isError
+            off = (await client.call_tool(tool.name, {"include_advice": False})).structuredContent
+            on = (await client.call_tool(tool.name, {"include_advice": True})).structuredContent
+            off_again = (await client.call_tool(tool.name, {"include_advice": False})).structuredContent
+            assert off["advice_enabled"] is False and on["advice_enabled"] is True
+            assert all("advice" not in r for r in off["providers"])
+            assert all("advice" in r for r in on["providers"])
+            assert off == off_again
+            assert off["providers"] == [{k: v for k, v in r.items() if k != "advice"} for r in on["providers"]]
+            print("PASS: advice on/off/on isolation and cached usage preservation")
             print("PASS: MCP startup, discovery, live reads, percentages, resets, cache, input validation")
 
 

@@ -100,3 +100,14 @@ Each provider now includes `advice`: a signal, explanation, elapsed days and pro
 - Otherwise monitor, or insufficient data for missing resets/early windows.
 
 These are heuristic review prompts, not automatic subscription decisions. No history is stored; confirm low usage across several representative weeks before downgrading. Bursty work, changed quotas, and nonstandard reset windows can invalidate linear projections. Monthly-only plans get no weekly advice. Tier availability, feature needs and prices must be checked separately.
+
+## Enable or disable advice (v0.2.2)
+
+Advice is on by default. Ask “show usage without subscription advice” to disable it for a call, or “include subscription advice” to enable it. The MCP argument is `include_advice: false` / `true`; omitted or null honors the environment default. Disabled responses omit advice entirely while preserving usage data. Switching does not refetch cached quotas.
+
+For a persistent default, add `export SUB_USAGE_ADVICE=off` to the shell configuration used to launch Codex, then restart Codex. Use `on` to re-enable. Per-call overrides take precedence. Supported values: on/off, true/false, 1/0; invalid values return a configuration error.
+
+```bash
+python3 plugins/subscription-usage/scripts/usage.py --no-advice
+python3 plugins/subscription-usage/scripts/usage.py --advice
+```

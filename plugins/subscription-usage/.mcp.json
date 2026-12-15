@@ -14,7 +14,8 @@
         "CLAUDE_CONFIG_DIR",
         "SUB_USAGE_CODEX_AUTH_FILE",
         "SUB_USAGE_CLAUDE_AUTH_FILE",
-        "SUB_USAGE_OLLAMA_KEY_FILE"
+        "SUB_USAGE_OLLAMA_KEY_FILE",
+        "SUB_USAGE_ADVICE"
       ]
     }
   }

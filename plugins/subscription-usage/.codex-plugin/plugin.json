@@ -1,6 +1,6 @@
 {
   "name": "subscription-usage",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Read subscription usage for Codex, Claude, and Ollama Cloud.",
   "author": {
     "name": "Roderick Ford"
